@@ -1,0 +1,39 @@
+# Sample City Map for Mini Ride-Hailing and Delivery Dispatch System
+# Format:
+#   LOCATION <id> <name> <regionId>
+#   ROAD <fromId> <toId> <cost_in_minutes> [TWOWAY|ONEWAY] [CLOSED]
+
+LOCATION L1 Central_Station DOWNTOWN
+LOCATION L2 City_Hall DOWNTOWN
+LOCATION L3 Grand_Mall DOWNTOWN
+LOCATION L4 Tech_Park NORTH
+LOCATION L5 University NORTH
+LOCATION L6 North_Hospital NORTH
+LOCATION L7 Harbor_Port SOUTH
+LOCATION L8 Beach_Square SOUTH
+LOCATION L9 Airport EAST
+LOCATION L10 Business_Tower EAST
+LOCATION L11 Isolated_Island ISLAND
+
+# Downtown & core roads
+ROAD L1 L2 4.0 TWOWAY
+ROAD L1 L3 6.0 TWOWAY
+ROAD L2 L3 3.0 TWOWAY
+ROAD L2 L4 7.0 TWOWAY
+ROAD L3 L10 5.0 TWOWAY
+
+# North region
+ROAD L4 L5 4.0 TWOWAY
+ROAD L5 L6 3.5 TWOWAY
+ROAD L4 L6 8.0 ONEWAY
+ROAD L5 L2 9.0 ONEWAY
+
+# South region
+ROAD L1 L7 6.5 TWOWAY
+ROAD L7 L8 4.5 TWOWAY
+ROAD L3 L8 8.0 TWOWAY
+
+# East region (Airport corridor)
+ROAD L10 L9 6.0 TWOWAY
+ROAD L8 L9 10.0 TWOWAY
+ROAD L6 L10 11.0 TWOWAY

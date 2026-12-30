@@ -1,0 +1,20 @@
+# Build outputs
+out/
+*.class
+
+# Local runtime snapshots
+data/saved_snapshot.txt
+data/test_save.txt
+data/my_test.txt
+
+# Personal study & explanation files (excluded from repository)
+*.pdf
+*.wav
+*.mp3
+docs/Veri_Yapilari_ve_Algoritma_Secim_Rehberi_TR.md
+docs/*_TR.md
+docs/*_TR.pdf
+
+# Official English submission PDFs (included in repository)
+!docs/DesignReport.pdf
+!docs/UserManual.pdf

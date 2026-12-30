@@ -1,0 +1,80 @@
+# Comprehensive Demo Script exercising all Core + Bonus features and Edge Cases
+load_map data/sample_map.txt
+add_location L12 Stadium EAST
+add_road L10 L12 3.0 twoway
+add_road L12 L9 4.0 twoway
+
+# Register drivers (note D2 and D6 both at L2 to verify rating tie-breaker: 4.95 beats 4.70!)
+add_driver D1 Ahmet L1 SEDAN 4.90
+add_driver D2 Zeynep L2 SEDAN 4.70
+add_driver D6 Selin L2 SEDAN 4.95
+add_driver D3 Mehmet L3 SEDAN 4.85
+add_driver D4 Elif L5 SUV 4.80
+add_driver D5 Can L8 BIKE 4.60
+list_drivers SEDAN
+driver_info D6
+
+# Edge case tests: duplicate driver, unknown location, offline/available toggle
+add_driver D1 Duplicate L1 SEDAN 4.5
+add_driver D99 Ghost L999 SEDAN 4.5
+set_driver_status D5 offline
+list_drivers BIKE
+set_driver_status D5 available
+
+# Create ride requests (mix of NORMAL and PREMIUM, plus surge demand in DOWNTOWN)
+request_ride R1 Ali L2 L9 SEDAN normal
+request_ride R2 Ayse L1 L6 SEDAN normal
+request_ride R3 Burak L2 L10 SEDAN premium
+request_ride R4 Deniz L3 L8 SEDAN normal
+request_ride R5 Ece L11 L1 SEDAN normal
+request_ride R6 Mert L1 L9 SEDAN normal
+
+# Check hot zones BEFORE dispatch (DOWNTOWN has 5 recent requests vs 4 available drivers => surge!)
+hot_zones
+
+# Cancel a waiting request in the middle of the queue (R2) and verify duplicate cancel is rejected
+cancel_request R2
+cancel_request R2
+
+# Dispatch waiting requests:
+#   - R3 (PREMIUM) served FIRST -> gets D6 (at L2, rating 4.95 > D2's 4.70!)
+#   - R1 (NORMAL, oldest) -> gets D2 (at L2, cost 0)
+#   - R4 (NORMAL) -> gets D3 (at L3, cost 0)
+#   - R5 (NORMAL, L11 isolated) -> UNREACHABLE
+#   - R6 (NORMAL) -> gets D1 (at L1, cost 0)
+dispatch
+
+# Show route and test mid-trip road closure + automatic rerouting
+show_route R3
+start_trip R3
+update_driver_location D6 L3
+close_road L3 L10
+show_route R3
+
+# Illegal transition test: cannot cancel IN_PROGRESS trip
+cancel_request R3
+
+# Complete trips
+complete_trip R3
+complete_trip R1
+
+# Reopen road & check histories (reverse chronological)
+open_road L3 L10
+driver_history D6
+passenger_history Burak
+passenger_history Ayse
+
+# Test sliding window aging: advance time by 20 minutes (> 15-min window)
+advance_time 20
+hot_zones
+
+# System statistics & driver-specific stats
+stats
+stats D6
+
+# Save and reload full state to verify reproducibility
+save_state data/saved_snapshot.txt
+load_state data/saved_snapshot.txt
+stats
+driver_history D6
+exit
